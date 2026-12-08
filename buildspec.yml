@@ -1,0 +1,27 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - python -m pip install -r requirements-dev.txt
+  pre_build:
+    commands:
+      - ruff check app tests
+      - pip-audit -r requirements.txt
+  build:
+    commands:
+      - mkdir -p reports
+      - python -m pytest -q --cov=app --cov-fail-under=80 --junitxml=reports/results.xml
+reports:
+  application-tests:
+    files:
+      - results.xml
+    base-directory: reports
+    file-format: JUNITXML
+artifacts:
+  files:
+    - app/**/*
+    - scripts/**/*
+    - requirements.txt
+    - appspec.yml

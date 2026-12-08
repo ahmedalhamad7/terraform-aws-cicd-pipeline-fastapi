@@ -1,0 +1,5 @@
+region = "eu-west-1"
+repository = "ahmedalhamad7/terraform-aws-cicd-pipeline"
+connection_arn = "arn:aws:codeconnections:eu-west-1:123456789012:connection/REPLACE-ME"
+vpc_id = "vpc-REPLACE-ME"
+subnet_id = "subnet-REPLACE-ME"
